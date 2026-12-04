@@ -2,7 +2,7 @@
 
 Applications slip away when they live in bookmarks, inbox tabs, and scattered notes. This board keeps every role in one place, from the first save through an interview, an offer, or a rejection.
 
-**Live demo:** https://dist-hnkncg3p9-bella-bullara.vercel.app/
+**Live demo:** https://job-tracker-vert-xi.vercel.app
 
 ![Job tracker board with saved, applied, and interview applications](docs/board.png)
 

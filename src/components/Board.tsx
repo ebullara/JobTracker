@@ -1,5 +1,6 @@
 import { STATUSES, formatDate, isStatus, type Column, type Status } from '../applications';
 
+// The parent supplies both the board data and the actions that can change it.
 type BoardProps = {
   columns: Column[];
   onEdit: (id: string) => void;
@@ -8,6 +9,7 @@ type BoardProps = {
   filteredEmpty: boolean;
 };
 
+// Render the data from props and send user actions back through callbacks.
 export default function Board({ columns, onEdit, onStatus, onRemove, filteredEmpty }: BoardProps) {
   if (filteredEmpty) {
     return (

@@ -15,6 +15,7 @@ import {
 import ApplicationForm from './components/ApplicationForm';
 import Board from './components/Board';
 
+// App owns the saved applications; the board and form receive data and callbacks from here.
 export default function App() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [ready, setReady] = useState(false);
@@ -23,11 +24,13 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
 
+  // Load after the browser takes over, because localStorage is unavailable during server rendering.
   useEffect(() => {
     setApplications(loadApplications());
     setReady(true);
   }, []);
 
+  // Do not save the initial empty server state over the user's stored applications.
   useEffect(() => {
     if (!ready) return;
     saveApplications(applications);
@@ -35,6 +38,7 @@ export default function App() {
 
   const editing = applications.find((application) => application.id === editingId) ?? null;
 
+  // Search and status results are derived from the saved list, so they do not need their own state.
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return applications.filter((application) => {
@@ -44,6 +48,7 @@ export default function App() {
     });
   }, [applications, query, statusFilter]);
 
+  // Reuse an id when editing; create a new id only when adding a role.
   function handleSubmit(values: ApplicationDraft) {
     if (editing) {
       setApplications((current) =>
@@ -81,6 +86,7 @@ export default function App() {
     setStatusFilter('all');
   }
 
+  // Group the already-filtered applications for display; the board itself does not own this data.
   const columns = (statusFilter === 'all' ? STATUSES : STATUSES.filter((status) => status.id === statusFilter))
     .map((status) => ({
       ...status,

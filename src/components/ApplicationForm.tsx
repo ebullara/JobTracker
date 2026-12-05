@@ -12,10 +12,12 @@ export default function ApplicationForm({ initial, editing, onSubmit, onCancel }
   const [values, setValues] = useState(initial);
   const [error, setError] = useState('');
 
+  // The field name determines the value type, so a status cannot accidentally receive arbitrary text.
   function update<Field extends keyof ApplicationDraft>(field: Field, value: ApplicationDraft[Field]) {
     setValues((current) => ({ ...current, [field]: value }));
   }
 
+  // Prevent a browser page reload, validate the draft, then pass the finished values to the parent.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const company = values.company.trim();

@@ -1,3 +1,4 @@
+// Keep status ids and their display labels together; the ids also define the Status type below.
 export const STATUSES = [
   { id: 'saved', label: 'Saved' },
   { id: 'applied', label: 'Applied' },
@@ -6,6 +7,7 @@ export const STATUSES = [
   { id: 'rejected', label: 'Rejected' }
 ] as const;
 
+// Read the exact id values from STATUSES so the type stays in sync with the options.
 export type Status = (typeof STATUSES)[number]['id'];
 export type StatusFilter = Status | 'all';
 
@@ -34,6 +36,7 @@ export function isStatus(value: unknown): value is Status {
   return STATUSES.some((status) => status.id === value);
 }
 
+// localStorage contains untrusted JSON, so check its shape before using it as an Application.
 function isApplication(value: unknown): value is Application {
   if (!value || typeof value !== 'object') return false;
   const item = value as Record<string, unknown>;
@@ -74,6 +77,7 @@ export function formatDate(iso: string): string {
   });
 }
 
+// Browser storage is read only in the browser; the server render starts with an empty list.
 export function loadApplications(): Application[] {
   if (typeof window === 'undefined') return [];
   try {

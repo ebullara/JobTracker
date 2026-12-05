@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import '../styles.css';
 
 export const metadata: Metadata = {
-  title: 'Job Tracker',
+  title: 'Job tracker',
   description: 'Keep each role in one place, from the first save through an offer.',
 };
 
